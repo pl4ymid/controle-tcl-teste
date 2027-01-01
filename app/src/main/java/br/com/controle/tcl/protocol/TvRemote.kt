@@ -13,10 +13,9 @@ import javax.net.ssl.X509TrustManager
 import javax.crypto.KeyGenerator
 
 internal class TvRemote(context: Context) {
-    private val identity = ClientIdentity.load(context)
-    private val store = identity.first
-    private val clientCert = identity.second
-    private val clientPrivate = store.getKey("remote", "tcl-local-remote".toCharArray())
+    private val identity by lazy(LazyThreadSafetyMode.SYNCHRONIZED) { ClientIdentity.load(context.applicationContext) }
+    private val store get() = identity.first
+    private val clientCert get() = identity.second
     private var socket: javax.net.ssl.SSLSocket? = null
     @Volatile private var output: java.io.OutputStream? = null
     private val lock = Any()
@@ -83,6 +82,7 @@ internal class TvRemote(context: Context) {
     private fun send(field:Int,payload:ByteArray) { synchronized(lock) { output?.let { Proto.writeDelimited(it,Proto.message(field to payload)) } } }
     fun disconnect() { try { socket?.close() } catch(_:Exception){}; socket=null; output=null }
 }
+
 
 
 
