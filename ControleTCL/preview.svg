@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="390" height="844" fill="#10131b"/>
+<rect x="8" y="8" width="374" height="828" rx="35" fill="#10131b" stroke="#3a4050" stroke-width="2"/>
+<text x="28" y="51" fill="#a7adbb" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">CONTROLE TCL</text>
+<text x="28" y="82" fill="#f6f7fb" font-family="Arial,sans-serif" font-size="26" font-weight="600">Android TV</text>
+<circle cx="343" cy="68" r="22" fill="#252c3a"/><path d="M343 58v20M333 68h20" stroke="#9aa7ff" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="22" y="104" width="346" height="76" rx="18" fill="#1a1f2b"/>
+<circle cx="43" cy="142" r="5" fill="#ffb74d"/>
+<text x="59" y="138" fill="#f5f6fa" font-family="Arial,sans-serif" font-size="15" font-weight="600">TCL Android TV</text>
+<text x="59" y="158" fill="#a7adbb" font-family="Arial,sans-serif" font-size="11">Adicione sua TV para começar</text>
+<text x="305" y="147" fill="#9aa7ff" font-family="Arial,sans-serif" font-size="12" font-weight="600">Parear</text>
+<!-- top controls -->
+<g fill="#252c3a">
+<circle cx="76" cy="218" r="25"/><circle cx="155" cy="218" r="25"/><circle cx="235" cy="218" r="25"/><circle cx="314" cy="218" r="25"/>
+</g>
+<g stroke="#f4f5fa" stroke-width="2" stroke-linecap="round" fill="none">
+<path d="M76 204v13M68 212a8 8 0 1 0 16 0"/><path d="M155 210v12m-8-8v7m16-11v11"/><path d="M229 212h12m-12 0 5-5m-5 5 5 5"/><path d="M307 213h14m-14 0 5-5m-5 5 5 5"/>
+</g>
+<circle cx="195" cy="429" r="128" fill="#1a1f2b"/>
+<g fill="#252c3a"><circle cx="195" cy="334" r="34"/><circle cx="100" cy="429" r="34"/><circle cx="290" cy="429" r="34"/><circle cx="195" cy="524" r="34"/></g>
+<g fill="#f5f6fa">
+<path d="m195 320-11 16h7v14h8v-14h7z"/><path d="m86 429 16-11v7h14v8h-14v7z"/><path d="m304 429-16-11v7h-14v8h14v7z"/><path d="m195 538 11-16h-7v-14h-8v14h-7z"/>
+</g>
+<circle cx="195" cy="429" r="41" fill="#35405a"/><text x="195" y="435" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">OK</text>
+<g font-family="Arial,sans-serif" font-size="12" fill="#a7adbb" text-anchor="middle">
+<text x="88" y="594">Voltar</text><text x="195" y="594">Início</text><text x="302" y="594">Menu</text>
+</g>
+<g fill="#252c3a"><circle cx="72" cy="675" r="25"/><circle cx="154" cy="675" r="25"/><circle cx="236" cy="675" r="25"/><circle cx="318" cy="675" r="25"/></g>
+<g fill="#f5f6fa">
+<path d="M78 663v24l-19-12z"/><path d="M145 665h6v20h-6zM157 665h6v20h-6z"/><path d="m229 663 19 12-19 12z"/>
+<rect x="309" y="665" width="18" height="13" rx="2" fill="none" stroke="#f5f6fa" stroke-width="1.5"/><path d="M312 681h12" stroke="#f5f6fa" stroke-width="1.5"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="10" fill="#a7adbb" text-anchor="middle"><text x="72" y="718">Anterior</text><text x="154" y="718">Play/Pause</text><text x="236" y="718">Próximo</text><text x="318" y="718">Teclado</text></g>
+<rect x="145" y="784" width="100" height="4" rx="2" fill="#eef0f5" opacity=".7"/>
+</svg>
