@@ -30,7 +30,6 @@ private fun RemoteHome(remote: TvRemote) {
     val executor = remember { Executors.newSingleThreadExecutor() }
     val discovery = remember { TvDiscovery(activity) }
     var foundTvs by remember { mutableStateOf(emptyList<TvDevice>()) }
-    DisposableEffect(show) { if (show && !pairingReady) discovery.start({ device -> foundTvs = (foundTvs + device).distinctBy { it.address } }, { message -> status = message }); onDispose { discovery.stop() } }
     var show by remember { mutableStateOf(false) }
     var ip by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
@@ -38,6 +37,7 @@ private fun RemoteHome(remote: TvRemote) {
     var connected by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf("Adicione sua TV para começar") }
     var busy by remember { mutableStateOf(false) }
+    DisposableEffect(show) { if (show && !pairingReady) discovery.start({ device -> foundTvs = (foundTvs + device).distinctBy { it.address } }, { message -> status = message }); onDispose { discovery.stop() } }
 
     Surface(Modifier.fillMaxSize(), color = Ink) {
         Column(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 22.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
