@@ -7,6 +7,11 @@ plugins {
 android {
     namespace = "br.com.controle.tcl"
     compileSdk = 35
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = "17" }
     defaultConfig {
         applicationId = "br.com.controle.tcl"
         minSdk = 26
@@ -27,5 +32,6 @@ dependencies {
     implementation("org.bouncycastle:bcpkix-jdk18on:1.80")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
+
 
 
