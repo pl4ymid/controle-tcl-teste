@@ -12,6 +12,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    packaging {
+        resources {
+            excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+        }
+    }
     defaultConfig {
         applicationId = "br.com.controle.tcl"
         minSdk = 26
@@ -32,6 +37,7 @@ dependencies {
     implementation("org.bouncycastle:bcpkix-jdk18on:1.80")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
+
 
 
 
