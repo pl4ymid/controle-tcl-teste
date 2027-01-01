@@ -18,6 +18,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import br.com.controle.tcl.protocol.TvRemote
+import br.com.controle.tcl.protocol.TvDiscovery
+import br.com.controle.tcl.protocol.TvDevice
 import java.util.concurrent.Executors
 
 private val Ink=Color(0xFF10131B); private val Panel=Color(0xFF1A1F2B); private val Accent=Color(0xFF9AA7FF); private val Muted=Color(0xFFA7ADBB)
@@ -26,6 +28,9 @@ class MainActivity:ComponentActivity(){ override fun onCreate(savedInstanceState
 private fun RemoteHome(remote: TvRemote) {
     val activity = androidx.compose.ui.platform.LocalContext.current as ComponentActivity
     val executor = remember { Executors.newSingleThreadExecutor() }
+    val discovery = remember { TvDiscovery(activity) }
+    var foundTvs by remember { mutableStateOf(emptyList<TvDevice>()) }
+    DisposableEffect(show) { if (show && !pairingReady) discovery.start({ device -> foundTvs = (foundTvs + device).distinctBy { it.address } }, { message -> status = message }); onDispose { discovery.stop() } }
     var show by remember { mutableStateOf(false) }
     var ip by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
@@ -95,10 +100,26 @@ private fun RemoteHome(remote: TvRemote) {
             title = { Text(if (pairingReady) "Digite o código da TV" else "Parear com a TV") },
             text = {
                 Column {
-                    Text(if (pairingReady) "Digite o código de seis caracteres exibido na tela da TV." else "Celular e TV devem estar na mesma rede Wi‑Fi. Informe o IP da TV.", color = Muted)
+                    Text(if (pairingReady) "Digite o código de seis caracteres exibido na tela da TV." else "Procurando Android TVs na mesma rede Wi‑Fi.", color = Muted)
                     Spacer(Modifier.height(12.dp))
-                    OutlinedTextField(value = ip, onValueChange = { ip = it }, label = { Text("IP da TV") }, placeholder = { Text("192.168.1.25") }, singleLine = true)
-                    if (pairingReady) {
+                    if (!pairingReady) {
+                        if (foundTvs.isEmpty()) Text(status, color = Muted, fontSize = 12.sp)
+                        foundTvs.forEach { tv ->
+                            OutlinedButton(enabled = !busy, onClick = {
+                                ip = tv.address
+                                busy = true
+                                executor.execute {
+                                    try {
+                                        remote.beginPair(tv.address)
+                                        activity.runOnUiThread { pairingReady = true; status = "Digite o código mostrado na TV." }
+                                    } catch (e: Exception) {
+                                        activity.runOnUiThread { status = e.message ?: "Não foi possível iniciar o pareamento." }
+                                    } finally { activity.runOnUiThread { busy = false } }
+                                }
+                            }, modifier = Modifier.fillMaxWidth()) { Text("${tv.name}  •  ${tv.address}") }
+                        }
+                        OutlinedTextField(value = ip, onValueChange = { ip = it }, label = { Text("IP manual (opcional)") }, placeholder = { Text("192.168.1.25") }, singleLine = true)
+                    } else {
                         OutlinedTextField(value = code, onValueChange = { code = it.uppercase().filter { c -> c.isDigit() || c in 'A'..'F' }.take(6) }, label = { Text("Código de pareamento") }, singleLine = true)
                     }
                     if (status != "Adicione sua TV para começar") Text(status, color = Muted, fontSize = 12.sp)
@@ -127,7 +148,7 @@ private fun RemoteHome(remote: TvRemote) {
                             } finally { activity.runOnUiThread { busy = false } }
                         }
                     }
-                }) { Text(if (busy) "Conectando…" else if (pairingReady) "Parear" else "Iniciar") }
+                }) { Text(if (busy) "Conectando…" else if (pairingReady) "Parear" else "Usar IP") }
             },
             dismissButton = { TextButton(enabled = !busy, onClick = { show = false }) { Text("Cancelar") } }
         )
@@ -138,3 +159,4 @@ private fun RemoteHome(remote: TvRemote) {
 private fun Action(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
     FilledIconButton(onClick = onClick, shape = CircleShape, colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color(0xFF252C3A), contentColor = Color.White)) { Icon(icon, label) }
 }
+
